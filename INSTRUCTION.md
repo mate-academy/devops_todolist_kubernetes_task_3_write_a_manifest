@@ -11,14 +11,14 @@ kubectl apply -f .infrastructure/todoapp-pod.yml
 ## Test ToDo application using port-forward
 
 ```bash
-kubectl port-forward -n todoapp pod/todoapp 8080:8080
+kubectl port-forward -n todoapp pod/todoapp 8000:8080
 ```
 
-Then open http://localhost:8080 in your browser.
+Then open http://localhost:8000 in your browser.
 
 ## Test application using busyboxplus:curl
 
 ```bash
-kubectl exec -it -n todoapp busybox -- curl http://todoapp.todoapp.svc.cluster.local:8080/api/liveness
-kubectl exec -it -n todoapp busybox -- curl http://todoapp.todoapp.svc.cluster.local:8080/api/readiness
+kubectl exec -it -n todoapp busybox -- curl http://todoapp.todoapp.svc.cluster.local:8000/api/liveness
+kubectl exec -it -n todoapp busybox -- curl http://todoapp.todoapp.svc.cluster.local:8000/api/readiness
 ```

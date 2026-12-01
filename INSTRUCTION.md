@@ -5,6 +5,7 @@
 ```bash
 kubectl apply -f .infrastructure/namespace.yml
 kubectl apply -f .infrastructure/busybox.yml
+kubectl apply -f .infrastructure/service.yml
 kubectl apply -f .infrastructure/todoapp-pod.yml
 ```
 
@@ -19,6 +20,6 @@ Then open http://localhost:8000 in your browser.
 ## Test application using busyboxplus:curl
 
 ```bash
-kubectl exec -it -n todoapp busybox -- curl http://todoapp.todoapp.svc.cluster.local:8000/api/liveness
-kubectl exec -it -n todoapp busybox -- curl http://todoapp.todoapp.svc.cluster.local:8000/api/readiness
+kubectl exec -it -n todoapp busybox -- curl http://todoapp.todoapp.svc.cluster.local:8080/api/liveness
+kubectl exec -it -n todoapp busybox -- curl http://todoapp.todoapp.svc.cluster.local:8080/api/readiness
 ```

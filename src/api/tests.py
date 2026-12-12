@@ -1,4 +1,7 @@
+from unittest import mock
+
 from django.contrib.auth.models import User
+from django.db import DatabaseError
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -217,3 +220,23 @@ class TodoTests(APITestCase):
         # get todolist and expect 404
         get_response = self.client.get(f"/api/todos/{todo_id}/")
         self.assertEqual(get_response.status_code, status.HTTP_404_NOT_FOUND)
+
+
+class HealthTests(APITestCase):
+    def test_liveness_returns_ok(self):
+        response = self.client.get("/api/liveness/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json(), {"status": "ok"})
+
+    def test_readiness_returns_ok_when_database_answers(self):
+        response = self.client.get("/api/readiness/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json(), {"status": "ok"})
+
+    def test_readiness_returns_503_when_database_fails(self):
+        with mock.patch(
+            "api.views.connection.cursor", side_effect=DatabaseError("down")
+        ):
+            response = self.client.get("/api/readiness/")
+        self.assertEqual(response.status_code, status.HTTP_503_SERVICE_UNAVAILABLE)
+        self.assertEqual(response.json(), {"status": "unavailable"})

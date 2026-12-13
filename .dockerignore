@@ -1,0 +1,25 @@
+# The Dockerfile copies only src/. Include that tree recursively.
+**
+!src
+!src/**
+
+# Exclude local runtime files and credentials anywhere under src/.
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/*.sqlite3*
+**/*.sqlite
+**/*.db
+**/.env*
+**/.venv/
+**/venv/
+**/.git/
+**/.aws/
+**/.docker/
+**/.kube/
+**/.ssh/
+**/secrets/
+**/*.pem
+**/*.key

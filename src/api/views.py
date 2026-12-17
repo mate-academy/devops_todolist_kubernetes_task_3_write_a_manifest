@@ -56,3 +56,21 @@ class TodoViewSet(viewsets.ModelViewSet):
         user = self.request.user
         creator = user if user.is_authenticated else None
         serializer.save(creator=creator)
+
+
+START_TIME = time.time()
+startup_period = 10  # seconds
+
+def liveness(request):
+    return HttpResponse("OK")
+    
+def readiness(request):
+    if time.time() - START_TIME < startup_period:
+        return HttpResponse("Not ready", status=503)
+    return HttpResponse("OK")
+
+       
+
+
+
+

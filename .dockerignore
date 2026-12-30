@@ -1,0 +1,5 @@
+.git
+.infrastructure
+**/__pycache__
+**/*.pyc
+**/db.sqlite3

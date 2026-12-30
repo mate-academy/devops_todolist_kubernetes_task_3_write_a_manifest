@@ -4,7 +4,8 @@ from rest_framework import permissions, viewsets
 from api.serializers import TodoListSerializer, TodoSerializer, UserSerializer
 from lists.models import Todo, TodoList
 
-from django.http import HttpResponse
+from django.db import connection
+from django.http import HttpResponse, JsonResponse
 from django.utils import timezone
 import time
 
@@ -56,3 +57,19 @@ class TodoViewSet(viewsets.ModelViewSet):
         user = self.request.user
         creator = user if user.is_authenticated else None
         serializer.save(creator=creator)
+
+
+def liveness(request):
+    """Liveness probe: the process is up and able to serve HTTP requests."""
+    return JsonResponse({"status": "alive", "time": timezone.now().isoformat()})
+
+
+def readiness(request):
+    """Readiness probe: the app can reach its database and is ready for traffic."""
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+            cursor.fetchone()
+    except Exception as exc:  # noqa: BLE001
+        return JsonResponse({"status": "not ready", "error": str(exc)}, status=503)
+    return JsonResponse({"status": "ready"})
